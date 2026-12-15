@@ -4,21 +4,42 @@ plugins {
 
 version = '1.0.0'
 group = 'dev.rasti'
-base { archivesName = 'knockerplus' }
+base {
+    archivesName = 'knockerplus'
+}
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+    }
+}
 
 dependencies {
     minecraft 'com.mojang:minecraft:1.21.1'
     mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
     modImplementation 'net.fabricmc:fabric-loader:0.16.10'
-    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.13+1.21.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.1+1.21.1'
+
+    modImplementation 'software.bernie.geckolib:geckolib-fabric-1.21:4.5.8'
+
     modImplementation files('libs/aiknocker-1.0.0.jar')
 }
 
-java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
 
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
 
 processResources {
     inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand 'version': project.version }
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
 }
