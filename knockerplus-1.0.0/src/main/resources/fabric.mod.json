@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "knockerplus",
+  "version": "${version}",
+  "name": "Knocker+",
+  "description": "Расширение AI Knocker: автономная добыча, сбор, доставка, строительство домов и ферм, многоэтапные поручения с памятью.",
+  "authors": ["Rasti Gasti", "ChatGPT"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.rasti.knockerplus.KnockerPlus"] },
+  "mixins": ["knockerplus.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "fabric-api": "*",
+    "aiknocker": "1.0.0",
+    "java": ">=21"
+  }
+}
