@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
  * Widens the horizontal scan area of AI Knocker's native mining routine from +-4 to +-8.
  * Bytecode check: tickMine contains exactly two bipush -4 and two iconst_4 (X and Z bounds).
  */
-@Mixin(KnockerHelp.class)
+@Mixin(value = KnockerHelp.class, remap = false)
 public abstract class KnockerMiningMixin {
     private static final int KNOCKERPLUS_MINING_RADIUS = 8;
 
